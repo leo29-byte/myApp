@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Calculator - Add Numbers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        0 0 50px rgba(0, 150, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 450px;
+            width: 90%;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+
+
+
+
+
+
+
+
+
+;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 150, 255, 0.3);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            outline: none;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            color: #ffffff;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 150, 255, 0.4);
+        }
+
+        .btn-add:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-clear {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-clear:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .result-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .result-container.active {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .result-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 42px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00d4ff, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .error {
+            color: #ff4757;
+            font-size: 13px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .notification {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            margin-top: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculator</h1>
+        <p class="subtitle">Add two numbers instantly</p>
+
+        <div class="input-group">
+            <label for="number1">First Number</label>
+            <input type="number" id="number1" placeholder="Enter first number" step="0.01">
+        </div>
+
+        <div class="input-group">
+            <label for="number2">Second Number</label>
+            <input type="number" id="number2" placeholder="Enter second number" step="0.01">
+        </div>
+
+        <div class="button-group">
+            <button class="btn-add" onclick="addNumbers()">Add</button>
+            <button class="btn-clear" onclick="clearFields()">Clear</button>
+        </div>
+
+        <div class="result-container" id="resultContainer">
+            <div class="result-label">Result</div>
+            <div class="result-value" id="result">0</div>
+            <div class="error" id="error"></div>
+        </div>
+
+        <div class="notification" id="notification">✓ Copied to clipboard</div>
+    </div>
+
+    <script>
+        const number1 = document.getElementById('number1');
+        const number2 = document.getElementById('number2');
+        const resultElement = document.getElementById('result');
+        const errorElement = document.getElementById('error');
+        const resultContainer = document.getElementById('resultContainer');
+        const notification = document.getElementById('notification');
+
+        function addNumbers() {
+            const num1 = number1.value.trim();
+            const num2 = number2.value.trim();
+
+            errorElement.classList.remove('show');
+            errorElement.textContent = '';
+
+            if (!num1 || !num2) {
+                errorElement.textContent = 'Please enter both numbers';
+                errorElement.classList.add('show');
+                resultContainer.classList.remove('active');
+                return;
+            }
+
+            const n1 = parseFloat(num1);
+            const n2 = parseFloat(num2);
+
+            if (isNaN(n1) || isNaN(n2)) {
+                errorElement.textContent = 'Please enter valid numbers';
+                errorElement.classList.add('show');
+                resultContainer.classList.remove('active');
+                return;
+            }
+
+            const sum = n1 + n2;
+            resultElement.textContent = sum.toFixed(2);
+            resultContainer.classList.add('active');
+
+            // Copy to clipboard on result
+            resultElement.style.cursor = 'pointer';
+            resultElement.title = 'Click to copy';
+        }
+
+        function clearFields() {
+            number1.value = '';
+            number2.value = '';
+            resultElement.textContent = '0';
+            errorElement.classList.remove('show');
+            errorElement.textContent = '';
+            resultContainer.classList.remove('active');
+            number1.focus();
+        }
+
+        // Copy result to clipboard
+        resultElement.addEventListener('click', function() {
+            if (this.textContent !== '0') {
+                navigator.clipboard.writeText(this.textContent);
+                notification.classList.add('show');
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+            }
+        });
+
+        // Add Enter key functionality
+        number1.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') number2.focus();
+        });
+
+        number2.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addNumbers();
+        });
+
+        // Focus on first input on load
+        window.addEventListener('load', function() {
+            number1.focus();
+        });
+    </script>
+</body>
+</html>
